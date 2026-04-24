@@ -1,0 +1,179 @@
+{
+  "_version": "1.73.1",
+  "sap.app": {
+    "id": "com.zcmnuienhancementcntrl",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:lrop",
+      "version": "1.22.0",
+      "toolsId": "d2ce8dc3-7c1b-4f71-a3b0-640aa9f315f8"
+    },
+    "dataSources": {
+      "annotation": {
+        "type": "ODataAnnotation",
+        "uri": "annotations/annotation.xml",
+        "settings": {
+          "localUri": "annotations/annotation.xml"
+        }
+      },
+      "mainService": {
+        "uri": "/sap/opu/odata4/sap/zcmn_ui_enhancementcntrl_sb_o4/srvd/sap/zcmn_ui_enhancementcontrol_sd/0001/",
+        "type": "OData",
+        "settings": {
+          "annotations": [
+            "annotation"
+          ],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.136.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.fe.templates": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "com.zcmnuienhancementcntrl.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      },
+      "@i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "uri": "i18n/i18n.properties"
+      }
+    },
+    "resources": {
+      "css": []
+    },
+    "routing": {
+      "config": {},
+      "routes": [
+        {
+          "pattern": ":?query:",
+          "name": "ZCMN_C_EnhancementControlList",
+          "target": "ZCMN_C_EnhancementControlList"
+        },
+        {
+          "pattern": "ZCMN_C_EnhancementControl({key}):?query:",
+          "name": "ZCMN_C_EnhancementControlObjectPage",
+          "target": "ZCMN_C_EnhancementControlObjectPage"
+        },
+        {
+          "pattern": "ZCMN_C_EnhancementControl({key})/_EnhCntrlObjects({key2}):?query:",
+          "name": "ZCMN_C_EnhCntrlObjectsObjectPage",
+          "target": "ZCMN_C_EnhCntrlObjectsObjectPage"
+        }
+      ],
+      "targets": {
+        "ZCMN_C_EnhancementControlList": {
+          "type": "Component",
+          "id": "ZCMN_C_EnhancementControlList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "contextPath": "/ZCMN_C_EnhancementControl",
+              "variantManagement": "Page",
+              "navigation": {
+                "ZCMN_C_EnhancementControl": {
+                  "detail": {
+                    "route": "ZCMN_C_EnhancementControlObjectPage"
+                  }
+                }
+              },
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ZCMN_C_EnhancementControlObjectPage": {
+          "type": "Component",
+          "id": "ZCMN_C_EnhancementControlObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "editableHeaderContent": false,
+              "contextPath": "/ZCMN_C_EnhancementControl",
+              "navigation": {
+                "_EnhCntrlObjects": {
+                  "detail": {
+                    "route": "ZCMN_C_EnhCntrlObjectsObjectPage"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ZCMN_C_EnhCntrlObjectsObjectPage": {
+          "type": "Component",
+          "id": "ZCMN_C_EnhCntrlObjectsObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "editableHeaderContent": false,
+              "contextPath": "/ZCMN_C_EnhancementControl/_EnhCntrlObjects"
+            }
+          }
+        }
+      }
+    }
+  },
+  "sap.fiori": {
+    "registrationIds": [],
+    "archeType": "transactional"
+  },
+  "sap.fe": {
+    "app": {
+      "enableLazyLoading": true
+    }
+  }
+}

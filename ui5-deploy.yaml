@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=https://sap.github.io/ui5-tooling/schema/ui5.yaml.json
+
+specVersion: "4.0"
+metadata:
+  name: com.zcmnuienhancementcntrl
+type: application
+builder:
+  resources:
+    excludes:
+      - /test/**
+      - /localService/**
+  customTasks:
+    - name: deploy-to-abap
+      afterTask: generateCachebusterInfo
+      configuration:
+        target:
+          destination: Extenstion_DevS4
+          url: http://oneteckds4.sap.teck.com:44300
+          client: '100'
+        app:
+          name: ZCMN_UI_ENHNCTR
+          description: Enhancement Control
+          package: ZPG_RTR_CLOUD
+          transport: DS4K900320
+        exclude:
+          - /test/

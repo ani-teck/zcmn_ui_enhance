@@ -1,0 +1,33 @@
+{
+  "generationParameters": {
+    "generationDate": "Tue Apr 21 2026 16:51:38 GMT+0000 (Coordinated Universal Time)",
+    "generatorPlatform": "SAP Business Application Studio",
+    "serviceType": "SAP System (ABAP On-Premise)",
+    "metadataFilename": "",
+    "serviceUrl": "http://oneteckds4.sap.teck.com:44300/sap/opu/odata4/sap/zcmn_ui_enhancementcntrl_sb_o4/srvd/sap/zcmn_ui_enhancementcontrol_sd/0001/",
+    "appName": "zcmn_ui_enhancementcntrl",
+    "appTitle": " Enhancement Control",
+    "appDescription": " Enhancement Control",
+    "appNamespace": "com",
+    "ui5Theme": "sap_horizon",
+    "ui5Version": "1.136.0",
+    "enableEslint": true,
+    "enableTypeScript": false,
+    "showMockDataInfo": true,
+    "generatorVersion": "1.22.0",
+    "template": "List Report Page V4",
+    "generatorName": "SAP Fiori Application Generator",
+    "entityRelatedConfig": [
+      {
+        "type": "Main Entity",
+        "value": "ZCMN_C_EnhancementControl"
+      },
+      {
+        "type": "Navigation Entity",
+        "value": "_EnhCntrlObjects"
+      }
+    ],
+    "launchText": "To launch the generated application, run the following from the generated application root folder:\n\n```\n    npm start\n```",
+    "valueHelpDownloaded": true
+  }
+}
